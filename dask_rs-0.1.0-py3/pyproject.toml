@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dask-rs"
+version = "0.1.0"
+description = "基于空间依赖声明和原生调用示例的遥感影像接口自动封装"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.4.3",
+    "dask[array]==2024.12.1",
+]
+
+[project.optional-dependencies]
+io = ["rasterio>=1.4,<2"]
+scipy = ["scipy==1.17.1"]
+opencv = ["opencv-python>=4.10,<6"]
+gdal = ["GDAL>=3.8,<4"]
+legacy = ["scipy==1.17.1", "jsonschema>=4.18,<5", "rasterio>=1.4,<2"]
+test = ["pytest"]
+rs = ["scikit-image", "rasterstats", "pysheds", "xarray-spatial"]
+ml = ["torch", "scikit-learn"]
+docs = ["sphinx", "myst-parser", "sphinx-rtd-theme", "sphinxcontrib-mermaid"]
+
+[project.scripts]
+dask-rs = "dask_rs.example_library:main"
+
+[tool.setuptools]
+packages = ["dask_rs"]
+
+[tool.setuptools.package-data]
+dask_rs = ["schema/*.json"]

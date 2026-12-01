@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "files": 24,
+  "source_equals_final_wheel": true,
+  "verified_windows_install_equals_final_wheel": true,
+  "mandatory_dependencies": [
+    "numpy==2.4.3",
+    "dask[array]==2024.12.1"
+  ],
+  "final_wheel_sha256": "b7ef9afa0562d7020f6884f711d9179a8a002a9c36abfa3101bf7f8bdac025fa"
+}

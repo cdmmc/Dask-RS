@@ -1,0 +1,16 @@
+{
+  "id": "gaussian",
+  "imports": {
+    "ndi": "scipy.ndimage",
+    "np": "numpy"
+  },
+  "dependencies": {
+    "scipy": "1.17.1",
+    "numpy": "2.4.3"
+  },
+  "spatial_dependency": "neighborhood",
+  "support": {
+    "radius_arg": "radius",
+    "order": "yx"
+  }
+}

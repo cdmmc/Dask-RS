@@ -1,0 +1,6 @@
+[
+  {
+    "config": "gaussian.json",
+    "example": "gaussian.py"
+  }
+]

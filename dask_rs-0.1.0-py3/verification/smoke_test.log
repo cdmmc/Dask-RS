@@ -1,0 +1,11 @@
+[PASS] scipy_gaussian chunks=64: max_abs=0.000e+00 equal_frac=1.000000
+[PASS] scipy_gaussian chunks=128: max_abs=0.000e+00 equal_frac=1.000000
+[PASS] opencv_gaussian chunks=64: max_abs=0.000e+00 equal_frac=1.000000
+[PASS] opencv_gaussian chunks=128: max_abs=0.000e+00 equal_frac=1.000000
+[PASS] opencv_median chunks=64: max_abs=0.000e+00 equal_frac=1.000000
+[PASS] opencv_median chunks=128: max_abs=0.000e+00 equal_frac=1.000000
+[PASS] opencv_threshold chunks=64: max_abs=0.000e+00 equal_frac=1.000000
+[PASS] opencv_threshold chunks=128: max_abs=0.000e+00 equal_frac=1.000000
+[PASS] gdal_slope chunks=64: max_abs=0.000e+00 equal_frac=1.000000
+[PASS] gdal_slope chunks=128: max_abs=0.000e+00 equal_frac=1.000000
+SMOKE ALL PASS

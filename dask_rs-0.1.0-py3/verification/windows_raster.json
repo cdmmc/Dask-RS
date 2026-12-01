@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "simulated": true,
+  "input": "D:\\dask-rs\\outputs\\.freeze-010\\windows-raster\\input.tif",
+  "output": "D:\\dask-rs\\outputs\\.freeze-010\\windows-raster\\gaussian.tif",
+  "shape": [
+    1,
+    513,
+    617
+  ],
+  "chunk": 256,
+  "workers": 1,
+  "metadata_equal": true,
+  "full_exact_comparison": true,
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "rasterio": "1.5.2"
+}

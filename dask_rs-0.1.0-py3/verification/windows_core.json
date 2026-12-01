@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "core": "0.1.0",
+  "core_path": "D:\\dask-rs\\outputs\\.freeze-010\\windows-venv\\Lib\\site-packages\\dask_rs\\__init__.py",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "optional_backends_present": {
+    "scipy": false,
+    "cv2": false,
+    "osgeo": false,
+    "rasterio": false
+  }
+}

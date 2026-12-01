@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "原生示例封装声明",
+  "type": "object",
+  "required": [
+    "id",
+    "imports",
+    "spatial_dependency",
+    "dependencies"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+    },
+    "imports": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9][A-Za-z0-9.!+_-]*$"
+      }
+    },
+    "spatial_dependency": {
+      "enum": [
+        "elementwise",
+        "neighborhood"
+      ]
+    },
+    "bands": {
+      "enum": [
+        "single",
+        "independent"
+      ]
+    },
+    "coordinates": {
+      "const": "pixel"
+    },
+    "support": {
+      "type": "object",
+      "required": [
+        "radius_arg",
+        "order"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "radius_arg": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "order": {
+          "enum": [
+            "xy",
+            "yx"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "spatial_dependency": {
+            "const": "neighborhood"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "support"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "support"
+          ]
+        }
+      }
+    }
+  ]
+}

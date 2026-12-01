@@ -1,0 +1,17 @@
+[
+  {
+    "script": "experiments/smoke_test.py",
+    "returncode": 0,
+    "log": "/mnt/d/dask-rs/outputs/.freeze-010/smoke_test.log"
+  },
+  {
+    "script": "experiments/exp_json_fields.py",
+    "returncode": 0,
+    "log": "/mnt/d/dask-rs/outputs/.freeze-010/exp_json_fields.log"
+  },
+  {
+    "script": "experiments/exp_interface_library.py",
+    "returncode": 0,
+    "log": "/mnt/d/dask-rs/outputs/.freeze-010/exp_interface_library.log"
+  }
+]

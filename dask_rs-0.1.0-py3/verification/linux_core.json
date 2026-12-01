@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "core": "0.1.0",
+  "core_path": "/tmp/dask-rs-freeze010-bx_z_ljr/lib/python3.12/site-packages/dask_rs/__init__.py",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "optional_backends_present": {
+    "scipy": false,
+    "cv2": false,
+    "osgeo": false,
+    "rasterio": false
+  }
+}

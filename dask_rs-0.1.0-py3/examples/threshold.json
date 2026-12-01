@@ -1,0 +1,10 @@
+{
+  "id": "threshold",
+  "imports": {
+    "np": "numpy"
+  },
+  "dependencies": {
+    "numpy": "2.4.3"
+  },
+  "spatial_dependency": "elementwise"
+}

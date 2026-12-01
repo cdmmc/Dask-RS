@@ -1,0 +1,22 @@
+[
+  {
+    "name": "linux_core_install",
+    "returncode": 0
+  },
+  {
+    "name": "linux_core",
+    "returncode": 0
+  },
+  {
+    "name": "linux_prepare",
+    "returncode": 0
+  },
+  {
+    "name": "linux_flow",
+    "returncode": 0
+  },
+  {
+    "name": "linux_pip_check",
+    "returncode": 0
+  }
+]

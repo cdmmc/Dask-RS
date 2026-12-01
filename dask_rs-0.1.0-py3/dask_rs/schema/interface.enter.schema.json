@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dask-rs/schema/interface.enter.schema.json",
+  "title": "dask-rs 声明式接口自动封装配置",
+  "description": "用户填写本 JSON 并交给 dask_rs.wrap_from_json / export_from_json，即可自动完成遥感影像处理接口的并行化封装与导出（v1：声明式，库族+参数，自动定深）。",
+  "type": "object",
+  "required": ["interfaces"],
+  "properties": {
+    "schema_version": { "const": "1.0", "default": "1.0", "description": "当前只接受1.0；省略时按1.0解释" },
+    "environment": { "type": "object", "description": "可复现信息（dask_rs_version / python / date / author / notes）" },
+    "strict_version": { "type": "string", "enum": ["ignore", "warn", "error"], "default": "warn", "description": "library_version 与已安装版本的比对策略" },
+    "interfaces": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "oneOf": [{"required": ["registry"], "not": {"required": ["callable"]}}, {"required": ["library", "callable"], "not": {"required": ["registry"]}}],
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "description": "接口唯一标识（亦作封装后接口名的一部分）" },
+          "registry": { "type": "string", "minLength": 1, "description": "引用已登记的可执行语义规格；与callable互斥" },
+          "library": {
+            "type": "string",
+            "minLength": 1,
+            "description": "所属库族/模块名；可为任意可导入库，用于选择适配器与命名的 family 段"
+          },
+          "callable": {
+            "type": "string",
+            "description": "可调用对象路径，如 scipy.ndimage.gaussian_filter / osgeo.gdal.DEMProcessing / rasterio.fill.fillnodata（仅白名单模块）"
+          },
+          "mode": { "type": "string", "enum": ["auto"], "default": "auto", "description": "v1 仅声明式：库族+参数，自动定深" },
+          "calling_form": {
+            "type": "string",
+            "enum": ["array->array", "dataset->dataset", "array+mask->array", "array->scalar", "array->table", "grid+geometry->array"],
+            "description": "调用形态（可选；默认按库族/接口推断）"
+          },
+          "spatial_dependency": { "type": "string", "enum": ["elementwise", "neighborhood", "target_grid", "global_reduce", "sequential"], "default": "neighborhood" },
+          "depth": {
+            "oneOf": [
+              {"type": "integer", "minimum": 0},
+              {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 2, "maxItems": 2}
+            ],
+            "description": "可选：显式空间重叠宽度 d（标量或 [d_row,d_col]）；未知库族函数建议显式给出"
+          },
+          "arity": { "type": "integer", "minimum": 1, "default": 1, "description": "输入数组个数（如空洞填充=2：影像+掩膜）" },
+          "layout": {
+            "type": "object",
+            "properties": {
+              "block2d": { "type": "boolean", "default": false, "description": "后端仅接受 2D（单波段）数组" },
+              "channel_axis": { "type": ["integer", "null"], "enum": [2, null], "default": null, "description": "后端通道轴；当前仅支持HWC=2或单波段null" }
+            },
+            "additionalProperties": false
+          },
+          "dtype_rule": { "type": "string", "enum": ["same", "float32", "float64", "uint8", "bool", "int16", "uint16", "int32", "int64", "uint64"], "default": "same", "description": "输出数据类型解析规则；same=同输入" },
+          "needs_block_info": { "type": "boolean", "default": false, "description": "地理感知逐块（注入 transform/block_info）" },
+          "needs_pixel_size": { "type": "boolean", "default": false, "description": "需要像元尺寸（如 GDAL DEM slope/hillshade）；由 transform 推导注入" },
+          "inputs": { "type": "array", "items": { "type": "string" }, "description": "输入角色（如 [\"image\",\"mask\"] / [\"grid\",\"geometry\"]），长度应与 arity 一致" },
+          "library_version": { "type": "string", "description": "声明使用的库族版本（可选；默认仅记录，strict_version 控制校验）" },
+          "strict_version": { "type": "string", "enum": ["ignore", "warn", "error"], "description": "library_version 与已安装版本的比对策略（默认 warn）" },
+          "default_params": { "type": "object", "description": "业务默认参数（如 sigma/truncate/ksize/processing）" },
+          "naming": {
+            "type": "object",
+            "properties": {
+              "pattern": { "type": "string", "default": "dask_rs.{family}.{id}", "description": "支持 {family} {id} {library} 占位" },
+              "register": { "type": "boolean", "default": false, "description": "是否注册入并行化接口库" }
+            },
+            "additionalProperties": false
+          },
+          "io": {
+            "type": "object",
+            "properties": {
+              "bands": { "type": "array", "items": { "type": "integer" }, "description": "读取波段（1-based）" },
+              "nodata": { "type": ["number", "null"], "default": null }
+            },
+            "additionalProperties": false
+          },
+          "docs": {
+            "type": "object",
+            "properties": {
+              "category": { "type": "string", "description": "文档分类（按类型）" },
+              "summary": { "type": "string" },
+              "usage": { "type": "string", "description": "调用示例片段" },
+              "tags": { "type": "array", "items": { "type": "string" } }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "framework": {
+      "type": "object",
+      "properties": {
+        "chunk": { "type": "integer", "default": 1024 },
+        "scheduler": { "type": "string", "default": "threads" },
+        "num_workers": { "type": "integer" },
+        "export": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "emit_python": { "type": "boolean", "default": true },
+            "emit_manifest": { "type": "boolean", "default": true },
+            "verify": { "type": "boolean", "default": false, "description": "构造后做分块不变性自检" }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

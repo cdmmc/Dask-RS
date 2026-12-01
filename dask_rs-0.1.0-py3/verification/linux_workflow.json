@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "core_path": "/tmp/dask-rs-freeze010-bx_z_ljr/lib/python3.12/site-packages/dask_rs/__init__.py",
+  "core_version": "0.1.0",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "versions": {
+    "dask-rs": "0.1.0",
+    "numpy": "2.4.3",
+    "dask": "2024.12.1",
+    "scipy": "1.17.1"
+  },
+  "optional_backends": {
+    "cv2": false,
+    "osgeo": false,
+    "rasterio": false
+  },
+  "checks": [
+    {
+      "interface": "ds.ndi.gaussian_filter",
+      "chunks": [
+        128,
+        128
+      ],
+      "radius": [
+        2,
+        3
+      ],
+      "exact": true
+    },
+    {
+      "interface": "ds.ndi.gaussian_filter",
+      "chunks": [
+        128,
+        128
+      ],
+      "radius": [
+        4,
+        1
+      ],
+      "exact": true
+    },
+    {
+      "interface": "ds.np.greater",
+      "chunks": [
+        128,
+        128
+      ],
+      "exact": true
+    },
+    {
+      "interface": "ds.ndi.gaussian_filter",
+      "chunks": [
+        97,
+        113
+      ],
+      "radius": [
+        2,
+        3
+      ],
+      "exact": true
+    },
+    {
+      "interface": "ds.ndi.gaussian_filter",
+      "chunks": [
+        97,
+        113
+      ],
+      "radius": [
+        4,
+        1
+      ],
+      "exact": true
+    },
+    {
+      "interface": "ds.np.greater",
+      "chunks": [
+        97,
+        113
+      ],
+      "exact": true
+    }
+  ],
+  "fresh_process": "PASS fresh process",
+  "negative_checks": [
+    {
+      "case": "missing_versions",
+      "rejected": true,
+      "message": "dependencies 必须填写发行包名及精确版本"
+    },
+    {
+      "case": "physical_coordinates",
+      "rejected": true,
+      "message": "contract: 仅支持同网格像素运算和单波段/逐波段模式"
+    },
+    {
+      "case": "wrong_version",
+      "rejected": true,
+      "message": "版本不符 scipy：要求 0.0.0，实际 1.17.1"
+    },
+    {
+      "case": "explicit_nodata",
+      "rejected": true,
+      "message": "mask: 示例未定义无效像元如何参与原生计算"
+    },
+    {
+      "case": "existing_export",
+      "rejected": true
+    }
+  ],
+  "generated_wheel": "/mnt/d/dask-rs/outputs/.freeze-010/linux-flow/generated/my_rs_ops-0.1.0-py3-none-any.whl",
+  "generated_sha256": "6a8fd22223c3287f3003033d53dbadd4c8b1805ec89d949897a4941fe1895f70"
+}

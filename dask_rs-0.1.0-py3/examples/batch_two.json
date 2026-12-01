@@ -1,0 +1,10 @@
+[
+  {
+    "config": "gaussian.json",
+    "example": "gaussian.py"
+  },
+  {
+    "config": "threshold.json",
+    "example": "threshold.py"
+  }
+]

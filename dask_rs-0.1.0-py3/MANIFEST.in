@@ -1,0 +1,7 @@
+include README.md
+recursive-include dask_rs/schema *.json
+recursive-include examples *.json *.py
+recursive-include scripts *.py
+recursive-include docs_site *.md
+include requirements-*.txt
+include constraints-runtime.txt
